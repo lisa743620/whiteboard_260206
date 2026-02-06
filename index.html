@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オンラインホワイトボード</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>オンラインホワイトボード</h1>
+      <div class="room-info">
+        <span>ルームID: <strong id="room-id"></strong></span>
+        <button id="copy-link" title="リンクをコピー">📋 リンクをコピー</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="tool-group">
+        <label>ペン色:</label>
+        <input type="color" id="color-picker" value="#000000">
+      </div>
+      <div class="tool-group">
+        <label>太さ:</label>
+        <input type="range" id="line-width" min="1" max="50" value="3">
+        <span id="width-value">3</span>
+      </div>
+      <div class="tool-group">
+        <button id="eraser" class="tool-btn">🧽 消しゴム</button>
+        <button id="pen" class="tool-btn active">✏️ ペン</button>
+      </div>
+      <div class="tool-group">
+        <button id="clear-btn" class="danger-btn">🗑️ 全消去</button>
+      </div>
+    </div>
+
+    <div class="canvas-container">
+      <canvas id="whiteboard"></canvas>
+    </div>
+
+    <div class="status-bar">
+      <span id="connection-status">接続中...</span>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
